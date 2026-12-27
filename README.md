@@ -1,0 +1,59 @@
+# GeoDjango development setup
+
+Docker Compose runs Django 5.2 on Python 3.13 and PostgreSQL 17 with PostGIS.
+The Django image installs Python dependencies from `uv.lock` and provides
+GDAL, GEOS, and PROJ. You do not need to install GIS libraries on Windows.
+
+## Start the project
+
+Start Docker Desktop with Linux containers. In PowerShell, if `.env` does
+not exist, copy the template and replace all three placeholder values
+before starting Compose:
+
+```powershell
+Copy-Item .env.example .env
+notepad .env
+```
+
+Keep the PostgreSQL admin and app passwords different. The database image
+enables PostGIS and creates a non-superuser role for Django on the first
+start of a new database volume. Changing passwords in `.env` later does
+not rotate passwords already stored in PostgreSQL.
+
+```powershell
+docker compose up --build -d --wait
+docker compose exec web python manage.py migrate
+docker compose exec web python manage.py check
+```
+
+Open <http://localhost:8000/admin/>. Django listens on localhost only;
+PostgreSQL has no published host port. Edit Django code under `app`;
+the folder is mounted in the web container for live reload.
+
+## Make shortcuts
+
+From the project root, run `make` to list the available commands. For example:
+
+```text
+make up
+make migrate
+make logs
+make down
+```
+
+Use `make rebuild` after changing `uv.lock` or the Dockerfile. On Windows,
+if GNU Make is available in Ubuntu WSL rather than PowerShell, enable Docker
+Desktop's WSL integration for Ubuntu and run `wsl -d Ubuntu -- make up`
+from PowerShell. The `docker compose` commands still work without Make.
+
+## Check the GIS tools
+
+```powershell
+docker compose exec web gdalinfo --version
+docker compose exec web ogrinfo --version
+docker compose exec web python -c "from django.contrib.gis.gdal import GDAL_VERSION; print(GDAL_VERSION)"
+```
+
+To stop the stack, run `docker compose down`. The named database volume
+persists across restarts. Rebuild the web image after changing `uv.lock`.
+This setup uses Django's development server and is not for production.

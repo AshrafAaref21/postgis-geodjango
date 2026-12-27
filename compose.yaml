@@ -1,0 +1,48 @@
+name: geodjango
+
+services:
+  web:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DJANGO_SECRET_KEY: "${DJANGO_SECRET_KEY:?Set DJANGO_SECRET_KEY in .env}"
+      DJANGO_DEBUG: "1"
+      DB_HOST: db
+      DB_NAME: geodjango
+      DB_USER: geodjango_app
+      DB_PASSWORD: "${DB_PASSWORD:?Set DB_PASSWORD in .env}"
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - type: bind
+        source: ./app
+        target: /app
+        bind:
+          create_host_path: false
+
+  db:
+    image: postgis/postgis:17-3.5
+    environment:
+      POSTGRES_DB: geodjango
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}"
+      DB_USER: geodjango_app
+      DB_PASSWORD: "${DB_PASSWORD:?Set DB_PASSWORD in .env}"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - type: bind
+        source: ./docker/init-app-role.sql
+        target: /docker-entrypoint-initdb.d/20-app-role.sql
+        read_only: true
+        bind:
+          create_host_path: false
+
+volumes:
+  postgres_data:
