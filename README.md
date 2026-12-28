@@ -30,6 +30,10 @@ Open <http://localhost:8000/admin/>. Django listens on localhost only;
 PostgreSQL has no published host port. Edit Django code under `app`;
 the folder is mounted in the web container for live reload.
 
+The **Manager** section of the admin lists owners, land parcels, landmarks,
+roads, and buildings. Use the map on each spatial model's form to draw or
+edit its geometry.
+
 ## Make shortcuts
 
 From the project root, run `make` to list the available commands. For example:

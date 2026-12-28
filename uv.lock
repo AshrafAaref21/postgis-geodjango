@@ -26,17 +26,31 @@ wheels = [
 ]
 
 [[package]]
+name = "django-leaflet"
+version = "0.34.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "django" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/00/d5/6834b008016d93b38994ed79d588fa8092368eafbca726384bf5f27f8ba0/django_leaflet-0.34.0.tar.gz", hash = "sha256:8336e72a7bbff0b363054982f02ac1d7a3bcb2b2fa4bca326014dddeaeb7c515", size = 562474, upload-time = "2026-08-17T08:40:23.438Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/87/5f/80737f1508b35c76b45d5e7c190f94664d1abf9789b0ce99526e25fd154b/django_leaflet-0.34.0-py3-none-any.whl", hash = "sha256:367f74c63709c1b466b740e0e7bd50cdc0d76f08cab2d6566af1559818d79cc2", size = 577241, upload-time = "2026-08-17T08:40:21.808Z" },
+]
+
+[[package]]
 name = "geodjango"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
     { name = "django" },
+    { name = "django-leaflet" },
     { name = "psycopg", extra = ["binary"] },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "django", specifier = ">=5.2,<5.3" },
+    { name = "django-leaflet", specifier = ">=0.34.0" },
     { name = "psycopg", extras = ["binary"], specifier = ">=3.3.11" },
 ]
 

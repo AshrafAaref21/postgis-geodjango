@@ -14,6 +14,7 @@ help:
 	@echo make check           Run Django system checks
 	@echo make shell           Open the Django shell
 	@echo make createsuperuser Create a Django admin user
+	@echo make startapp        Create a new Django app (requires name variable, e.g., make startapp name=appname)
 	@echo make gis             Show gdalinfo and ogrinfo versions
 
 up:
@@ -48,6 +49,9 @@ shell:
 
 createsuperuser:
 	$(DJANGO) createsuperuser
+
+startapp:
+	$(DJANGO) startapp $(name)
 
 gis:
 	$(COMPOSE) exec web gdalinfo --version
