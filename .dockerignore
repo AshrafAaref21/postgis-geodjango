@@ -5,6 +5,8 @@
 !uv.lock
 !app/
 !app/**
+app/media/
+app/staticfiles/
 **/__pycache__/
 **/*.py[cod]
 **/.env

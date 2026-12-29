@@ -34,6 +34,23 @@ The **Manager** section of the admin lists owners, land parcels, landmarks,
 roads, and buildings. Use the map on each spatial model's form to draw or
 edit its geometry.
 
+## Static files and uploads
+
+Put project-wide CSS, JavaScript, and images in `app/static`. Django also finds
+assets in each installed app's `static` directory. With `DJANGO_DEBUG=1`,
+the development server serves static assets at `/static/` and serves files
+from `app/media` (user uploads) at `/media/`.
+
+To collect static assets into `app/staticfiles`, run:
+
+```powershell
+docker compose exec web python manage.py collectstatic --noinput
+```
+
+Collected files and uploads are not committed or copied into the Docker image.
+In production, serve `/static/` and `/media/` outside Django's development
+server and keep uploads in persistent storage.
+
 ## Make shortcuts
 
 From the project root, run `make` to list the available commands. For example:
