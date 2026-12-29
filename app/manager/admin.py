@@ -1,7 +1,7 @@
 from django.contrib import admin
 from leaflet.admin import LeafletGeoAdmin
 
-from .models import Building, LandMark, LandParcel, Owner, Road
+from .models import AdministrativeBoundary, Building, LandMark, LandParcel, Owner, Road
 
 
 @admin.register(Owner)
@@ -41,4 +41,12 @@ class BuildingAdmin(LeafletGeoAdmin):
     list_display = ("name", "building_type", "parcel", "owner")
     search_fields = ("name",)
     list_filter = ("building_type", "created_at", "updated_at")
+    ordering = ("created_at",)
+
+
+@admin.register(AdministrativeBoundary)
+class AdministrativeBoundaryAdmin(LeafletGeoAdmin):
+    list_display = ("name", "boundary_type", "geom")
+    search_fields = ("name",)
+    list_filter = ("boundary_type", "created_at", "updated_at")
     ordering = ("created_at",)

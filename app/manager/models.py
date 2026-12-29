@@ -133,3 +133,28 @@ class Building(models.Model):
 
     def __str__(self):
         return self.name
+
+
+class AdministrativeBoundary(models.Model):
+    name = models.CharField(max_length=255)
+    boundary_type = models.CharField(
+        max_length=255,
+        choices=[
+            ("country", "Country"),
+            ("district", "District"),
+        ],
+        default="country",
+    )
+    geom = gis_models.MultiPolygonField(srid=4326)
+    shape_leng = models.FloatField(default=0.0)
+    shape_area = models.FloatField(default=0.0)
+
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = "Administrative Boundary"
+        verbose_name_plural = "Administrative Boundaries"
+
+    def __str__(self):
+        return self.name
