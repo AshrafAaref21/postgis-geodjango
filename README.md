@@ -34,6 +34,18 @@ The **Manager** section of the admin lists owners, land parcels, landmarks,
 roads, and buildings. Use the map on each spatial model's form to draw or
 edit its geometry.
 
+## API authentication
+
+All data endpoints require a JWT. Django admin still uses its session login.
+
+1. `POST /api/login/` with a JSON body containing `username` and `password`
+   for an active Django user. The response contains `access` and `refresh` tokens.
+2. Send `Authorization: Bearer <access_token>` with each data API request.
+3. When the access token expires, `POST /api/token/refresh/` with
+   `{"refresh": "<refresh_token>"}` to obtain a new access token.
+
+`POST /api/token/` remains available as an alias for login.
+
 ## API list endpoints
 
 Lists under `/api/` return up to 10 results per page. Use `?page=2` or follow
