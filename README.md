@@ -34,6 +34,21 @@ The **Manager** section of the admin lists owners, land parcels, landmarks,
 roads, and buildings. Use the map on each spatial model's form to draw or
 edit its geometry.
 
+## API list endpoints
+
+Lists under `/api/` return up to 10 results per page. Use `?page=2` or follow
+the `next` and `previous` links. Filters are exact matches and can be combined
+with pagination. `owner` and `parcel` take numeric IDs.
+
+| Endpoint | Filters |
+| --- | --- |
+| `/api/owners/` | `full_name` |
+| `/api/landparcels/` | `parcel_number`, `land_use_type`, `owner` |
+| `/api/landmarks/` | `landmark_type` |
+| `/api/administrativeboundaries/` | `boundary_type` |
+| `/api/roads/` | `road_type` |
+| `/api/buildings/` | `building_type`, `parcel`, `owner` |
+
 ## Static files and uploads
 
 Put project-wide CSS, JavaScript, and images in `app/static`. Django also finds
@@ -53,7 +68,9 @@ server and keep uploads in persistent storage.
 
 ## Make shortcuts
 
-From the project root, run `make` to list the available commands. For example:
+From the project root, run `make` to list the available commands. The Compose
+shortcuts explicitly load the root `.env` file. Variables already set in your
+shell take precedence over values in that file. For example:
 
 ```text
 make up

@@ -1,4 +1,4 @@
-COMPOSE := docker compose
+COMPOSE := docker compose --env-file .env
 DJANGO := $(COMPOSE) exec web python manage.py
 
 .PHONY: help up rebuild down ps logs migrate makemigrations check shell createsuperuser gis
